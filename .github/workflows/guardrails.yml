@@ -11,10 +11,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Least privilege: this workflow reads the tree and PR labels, nothing else.
+# Least privilege: this workflow reads the tree and the PR's labels, nothing else. Note the
+# key is `issues`, not `pulls`: label endpoints live under Issues permissions in GitHub's API,
+# and the workflow schema accepts only the hyphenated permission names (contents, issues,
+# pull-requests, ...).
 permissions:
   contents: read
-  pulls: read
+  issues: read
 
 jobs:
   # Keeps machine-local infrastructure detail out of a public repo: LAN addresses, credential
