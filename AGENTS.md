@@ -36,5 +36,10 @@ not replace them.
 
 ## What is watching you
 - CI on every PR: `no-infra-detail` · `sensitive-paths` · `disclaimer` (hash-pinned prose).
-- GitHub App (`huntiebot`): contents only — no workflow writes, no labels, no merges.
+- GitHub App (`huntiebot`): contents and pull_requests — it may push `agent/*` branches and
+  open or edit PRs. It cannot set labels (no Issues permission), and GitHub itself rejects its
+  pushes that create or update workflow files. The merge endpoint has no credential route from
+  this sandbox (a 401 by design); the merge button stays human by plumbing, this file, and the
+  maintainer's account — not by the ruleset, which requires zero approvals so the maintainer
+  can merge their own work.
 - Credentials live outside the sandbox; agents never hold or see them. No secrets in git, ever.
