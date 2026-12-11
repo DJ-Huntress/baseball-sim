@@ -3,6 +3,7 @@
 #   no-infra-detail
 #   sensitive-paths
 #   disclaimer
+#   (this header line exists to exercise the sensitive-paths gate in rehearsal #3)
 name: guardrails
 
 on:
