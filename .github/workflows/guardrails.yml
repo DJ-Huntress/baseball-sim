@@ -26,7 +26,7 @@ jobs:
   no-infra-detail:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4 # pin to a full commit SHA once you add a pin updater
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — SHA-256 repos need checkout >= 6.0.3 (fixes 64-char object ids)
 
       - name: Scan tracked files for infrastructure detail
         env:
@@ -63,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
     steps:
-      - uses: actions/checkout@v4 # pin to a full commit SHA once you add a pin updater
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — SHA-256 repos need checkout >= 6.0.3 (fixes 64-char object ids)
         with:
           fetch-depth: 0
 
@@ -102,7 +102,7 @@ jobs:
       # actual word is.
       DISCLAIMER_SHA: '046ccb782e812cb4181f1b0b9a2f11d43ae00ecfbe8bc0271bd54e4107e0c5d7'
     steps:
-      - uses: actions/checkout@v4 # pin to a full commit SHA once you add a pin updater
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 — SHA-256 repos need checkout >= 6.0.3 (fixes 64-char object ids)
 
       - name: Verify the README disclaimer block is intact
         run: |
