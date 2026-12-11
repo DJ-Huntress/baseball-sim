@@ -8,17 +8,20 @@ name: guardrails
 
 on:
   pull_request:
+    # opened/synchronize/reopened are the implicit defaults; the label types make the
+    # sensitive-paths gate re-run the moment a label is added OR removed -- no manual
+    # re-run dance, and removing a label cannot leave a stale green behind.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
   workflow_dispatch:
 
-# Least privilege: this workflow reads the tree and the PR's labels, nothing else. Note the
-# key is `issues`, not `pulls`: label endpoints live under Issues permissions in GitHub's API,
-# and the workflow schema accepts only the hyphenated permission names (contents, issues,
-# pull-requests, ...).
+# Least privilege: this workflow reads the tree, nothing else. It deliberately makes NO API
+# calls: PR labels come from the event payload, so no issues/pull-requests token scopes are
+# needed at all (the labels endpoint demands an undocumented additional-permission combo from
+# installation tokens on private repos and 403s on issues:read alone -- see notes section 32c).
 permissions:
   contents: read
-  issues: read
 
 jobs:
   # Keeps machine-local infrastructure detail out of a public repo: LAN addresses, credential
@@ -70,27 +73,22 @@ jobs:
 
       - name: Flag changes to workflow, supply-chain and toolchain definitions
         env:
-          PR: ${{ github.event.pull_request.number }}
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SENSITIVE: '^(\.github/workflows/|supply-chain/|rust-toolchain\.toml$|Cargo\.toml$|\.gitignore$)'
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
         run: |
           set -euo pipefail
           base="${{ github.event.pull_request.base.sha }}"
           changed=$(git diff --name-only "$base" HEAD | grep -E "$SENSITIVE" || true)
           if [ -z "$changed" ]; then echo "sensitive-paths: none touched"; exit 0; fi
           echo "Changed sensitive files:"; printf '  %s\n' $changed
-          resp=$(mktemp)
-          status=$(curl -sS -o "$resp" -w '%{http_code}' \
-            -H "Authorization: Bearer $TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/issues/$PR/labels") \
-            || status=curl-failed
-          # Report what the endpoint actually said; a silent grep miss is undebuggable.
-          echo "labels endpoint: HTTP $status, body starts:"; head -c 300 "$resp"; echo
-          if [ "$status" = "200" ] && grep -q '"infra-approved"' "$resp"; then
-            echo "::notice::sensitive changes carry infra-approved; reviewed by the maintainer"
-            exit 0
-          fi
+          # Report what we can see before deciding; a checker that hides its evidence is
+          # undebuggable (learned the hard way twice).
+          echo "labels seen on this PR: ${LABELS:-none}"
+          case " ${LABELS:-} " in
+            *" infra-approved "*)
+              echo "::notice::sensitive changes carry infra-approved; reviewed by the maintainer"
+              exit 0 ;;
+          esac
           echo "::error::These files define the checks and the trust record themselves. Add the"
           echo "::error::'infra-approved' label only after reading the diff, or split it out."
           exit 1
