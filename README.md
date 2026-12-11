@@ -12,3 +12,5 @@ Agent-produced code is committed as a separate GitHub App, and I review and merg
 No other projects that I've worked on I have used LLM assistance for unless stated in their respective README.
 
 <!-- agent-disclaimer:end -->
+
+<!-- rehearsal: proves PR checks fire now that guardrails.yml lives on main. Safe to merge. -->
