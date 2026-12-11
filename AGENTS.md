@@ -22,6 +22,9 @@ not replace them.
   hand the maintainer the diff and an explanation.
 
 ## Before proposing any change
+- This repo uses SHA-256 object format: object ids are 64 characters and CI pins
+  `actions/checkout` >= 6.0.3. Never assume the 40-character SHA-1 shape in tooling,
+  regexes, or comparisons.
 - The checks you can see must pass locally first; never claim a build/test passed in an
   environment that cannot actually run it.
 - If `cargo vet` fails on a new or updated dependency: stop and ask. Never add an exemption or
