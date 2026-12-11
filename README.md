@@ -13,4 +13,3 @@ No other projects that I've worked on I have used LLM assistance for unless stat
 
 <!-- agent-disclaimer:end -->
 
-<!-- rehearsal: proves PR checks fire now that guardrails.yml lives on main. Safe to merge. -->
