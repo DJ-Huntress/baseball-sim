@@ -79,11 +79,15 @@ jobs:
           changed=$(git diff --name-only "$base" HEAD | grep -E "$SENSITIVE" || true)
           if [ -z "$changed" ]; then echo "sensitive-paths: none touched"; exit 0; fi
           echo "Changed sensitive files:"; printf '  %s\n' $changed
-          labels=$(curl -sS -H "Authorization: Bearer $TOKEN" \
+          resp=$(mktemp)
+          status=$(curl -sS -o "$resp" -w '%{http_code}' \
+            -H "Authorization: Bearer $TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/issues/${PR}/labels" \
-            | grep -c '"infra-approved"' || true)
-          if [ "${labels:-0}" -gt 0 ]; then
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/issues/$PR/labels") \
+            || status=curl-failed
+          # Report what the endpoint actually said; a silent grep miss is undebuggable.
+          echo "labels endpoint: HTTP $status, body starts:"; head -c 300 "$resp"; echo
+          if [ "$status" = "200" ] && grep -q '"infra-approved"' "$resp"; then
             echo "::notice::sensitive changes carry infra-approved; reviewed by the maintainer"
             exit 0
           fi
