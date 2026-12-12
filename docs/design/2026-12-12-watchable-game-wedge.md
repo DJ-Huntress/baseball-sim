@@ -67,7 +67,14 @@ realistic Rulebook is the only one implemented.
 - **C — Full emergent physics**: rejected — outcome distributions would be emergent properties,
   fighting the calibration anti-goal directly, and throughput dies with them.
 
-The Game Record contract is identical for A and B, so upgrading later stays open.
+The Game Record contract is identical for A and B, so upgrading later stays open: A is a staging
+choice, not a one-way door. **Revisit B when** any of: the Broadcast starts *staging around* what
+the record says (contact moments fighting the recorded truth — the design starting to lie on
+screen); users want emergent deflections/collisions as gameplay rather than decoration; or season
+bulk-sim needs make B's throughput question worth measuring. The revisit runs its **own spike**
+distinct from the wedge one — bulk-sim throughput and multi-machine determinism first, feel second
+(feel was settled by the wedge spike). ADR-0003 will record B in Considered Options with these
+triggers, so the path is findable and not mistaken for a forgotten mistake.
 
 ## How (decisions and deciders)
 
