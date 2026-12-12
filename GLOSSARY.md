@@ -24,6 +24,10 @@ _Avoid_: stat, skill, rating (rating reserved for derived/composite values, if a
 A management choice offered during a Game (lineup, pitching change, steal call, and similar). It is answered by a human or by the Auto-manager, and every answer is recorded in the Game's record.
 _Avoid_: input, command
 
+**Game Record**:
+The complete, replayable account of a Game — its events, **Decision**s and answers, and ball-flight samples. It is the only channel from the **Sim** to the **Broadcast**.
+_Avoid_: replay (a replay is the act of playing back a Game Record), log, save (a save is a stored collection of Game Records plus League state)
+
 **Auto-manager**:
 The AI that answers a **Decision** when no human does — by choice, or because a timeout elapsed.
 _Avoid_: CPU, bot
